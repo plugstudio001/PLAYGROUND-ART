@@ -1,0 +1,179 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLAYGROUND ART Admin</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      background: #0a0a0a;
+      color: white;
+    }
+
+    .sidebar {
+      width: 220px;
+      background: black;
+      padding: 20px;
+      height: 100vh;
+      border-right: 1px solid #222;
+    }
+
+    .sidebar h2 {
+      color: gold;
+    }
+
+    .sidebar a {
+      display: block;
+      margin: 15px 0;
+      color: white;
+      text-decoration: none;
+    }
+
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #111;
+      padding: 20px;
+      border: 1px solid #333;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      color: gold;
+    }
+
+    .chart-container {
+      margin-top: 30px;
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+
+    table, th, td {
+      border: 1px solid #333;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    button {
+      background: gold;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>PLAYGROUND ART</h2>
+  <a href="#">Dashboard</a>
+  <a href="#">Products</a>
+  <a href="#">Orders</a>
+  <a href="#">Customers</a>
+  <a href="#">Earnings</a>
+  <a href="#">Settings</a>
+</div>
+
+<div class="main">
+
+  <h1>Admin Dashboard</h1>
+
+  <div class="cards">
+    <div class="card">
+      <h3>$2,450</h3>
+      <p>Total Earnings</p>
+    </div>
+
+    <div class="card">
+      <h3>34</h3>
+      <p>Orders</p>
+    </div>
+
+    <div class="card">
+      <h3>21</h3>
+      <p>Customers</p>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <canvas id="revenueChart"></canvas>
+  </div>
+
+  <h2>Recent Orders</h2>
+  <table>
+    <tr>
+      <th>Customer</th>
+      <th>Artwork</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <tr>
+      <td>John</td>
+      <td>Abstract Beauty</td>
+      <td>Pending</td>
+      <td><button onclick="completeOrder(this)">Complete</button></td>
+    </tr>
+
+    <tr>
+      <td>Sarah</td>
+      <td>Golden Portrait</td>
+      <td>Completed</td>
+      <td><button onclick="completeOrder(this)">Complete</button></td>
+    </tr>
+
+  </table>
+
+</div>
+
+<script>
+  const ctx = document.getElementById('revenueChart');
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+      datasets: [{
+        label: 'Revenue',
+        data: [200, 400, 300, 500, 700],
+        borderWidth: 2
+      }]
+    }
+  });
+
+  function completeOrder(btn) {
+    const row = btn.parentElement.parentElement;
+    row.cells[2].innerText = "Completed";
+  }
+</script>
+
+</body>
+</html>
